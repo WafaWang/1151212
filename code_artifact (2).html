@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>王英芷 Wafa Wang｜個人履歷與職能入口網站</title>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- QRCode.js 函式庫 (純前端生成高解析可掃描 QR Code) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    /* 列印與匯出 PDF 樣式最佳化 */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .print-shadow-none {
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+      }
+      .skill-card {
+        display: flex !important;
+      }
+      #hero-qrcode img,
+      #hero-qrcode canvas {
+        width: 112px !important;
+        height: 112px !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- 1. 頂部導覽列 (Sticky Navigation) -->
+  <header class="no-print sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- 品牌標誌 -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-700 to-emerald-600 text-white font-bold flex items-center justify-center text-sm shadow-sm group-hover:scale-105 transition-transform">
+          WW
+        </div>
+        <div>
+          <span class="font-bold text-slate-900 tracking-tight text-base">王英芷</span>
+          <span class="text-xs font-medium text-slate-500 ml-1.5 hidden sm:inline">Wafa Wang</span>
+        </div>
+      </a>
+
+      <!-- 桌面版導覽連結 -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#about" class="hover:text-indigo-700 transition-colors">關於與亮點</a>
+        <a href="#skills" class="hover:text-indigo-700 transition-colors">核心職能</a>
+        <a href="#portfolio" class="hover:text-indigo-700 transition-colors">實戰作品集</a>
+        <a href="#experience" class="hover:text-indigo-700 transition-colors">工作經歷</a>
+        <a href="#education" class="hover:text-indigo-700 transition-colors">學歷與證照</a>
+        <button type="button" onclick="openQrModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200/80 text-xs font-semibold hover:bg-indigo-100 transition-colors cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+          </svg>
+          行動掃碼名片
+        </button>
+        <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-indigo-700 transition-colors shadow-sm cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          列印 / 存為 PDF
+        </button>
+      </nav>
+
+      <!-- 手機版快捷操作 -->
+      <div class="flex items-center gap-1.5 md:hidden">
+        <button type="button" onclick="openQrModal()" aria-label="開啟行動名片 QR Code" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-semibold border border-indigo-200/80">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+          </svg>
+          QR 名片
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="開啟選單" class="p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機版下拉選單 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2 shadow-lg">
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">關於與亮點</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">核心職能</a>
+      <a href="#portfolio" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">實戰作品集</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">工作經歷</a>
+      <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">學歷與證照</a>
+      <div class="pt-2 border-t border-slate-100 grid grid-cols-2 gap-2">
+        <button type="button" onclick="openQrModal()" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold">
+          顯示 QR 名片
+        </button>
+        <button type="button" onclick="window.print()" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-indigo-700 text-white text-xs font-semibold">
+          下載 / 列印 PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+
+    <!-- 2. 主視覺卡片 (Hero Card) -->
+    <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm print-shadow-none overflow-hidden">
+      <div class="h-2.5 bg-gradient-to-r from-indigo-700 via-indigo-600 to-emerald-500"></div>
+      <div class="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- 左側：姓名、期望職位與核心價值主張 -->
+        <div class="lg:col-span-8 space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              待業中｜錄取後隨時可上班
+            </span>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/80">
+              進修中：AI 協作資料工程師
+            </span>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
+              9～10 年年資
+            </span>
+          </div>
+
+          <div>
+            <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight flex flex-wrap items-baseline gap-3">
+              <span>王英芷</span>
+              <span class="text-lg sm:text-xl font-medium text-indigo-700">Wafa Wang</span>
+            </h1>
+            <p class="text-sm sm:text-base font-semibold text-slate-700 mt-2">
+              期望職務：倉管／物料管理人員、業務助理、國內業務、門市專櫃管理（正職・日班週一至週五）
+            </p>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            中華科技大學資訊管理系畢業，兼具<strong>「倉儲物控與 SAP／ERP 系統帳務」</strong>及<strong>「近 6 年門市銷售與顧客服務」</strong>雙重實戰經驗。熟練進銷存盤點、料況跟催與客訴協調，並持續進修<strong>「AI 協作資料工程師」</strong>技能，善用數位與 AI 工具提升資料整理與作業效率。
+          </p>
+
+          <!-- 重點亮點指標 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <div class="text-xs font-medium text-slate-500">系統與物控實戰</div>
+              <div class="text-sm font-bold text-slate-900 mt-0.5">SAP / ERP 帳務與盤點</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <div class="text-xs font-medium text-slate-500">專業與資訊證照</div>
+              <div class="text-sm font-bold text-slate-900 mt-0.5">堆高機技術士・電腦乙級</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <div class="text-xs font-medium text-slate-500">數位與 AI 協作</div>
+              <div class="text-sm font-bold text-slate-900 mt-0.5">AI 協作資料工程師進修中</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：聯絡資訊、一鍵複製、PDF 列印與行動名片 QR Code -->
+        <div class="lg:col-span-4 bg-slate-50/90 rounded-2xl border border-slate-200/80 p-5 space-y-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">聯絡與求職資訊</div>
+
+          <div class="space-y-3 text-sm">
+            <!-- 手機 -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs text-slate-500">行動電話（10:00~20:00 聯繫）</div>
+                <a href="tel:0900072752" class="font-semibold text-slate-900 hover:text-indigo-700">0900-072-752</a>
+              </div>
+              <button type="button" onclick="copyContact('0900-072-752', '手機號碼')" class="no-print px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-xs font-medium transition-colors shrink-0 cursor-pointer">
+                複製
+              </button>
+            </div>
+
+            <!-- 電子信箱 -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs text-slate-500">電子信箱</div>
+                <a href="mailto:shw532294@yahoo.com.tw" class="font-semibold text-slate-900 hover:text-indigo-700 break-all">shw532294@yahoo.com.tw</a>
+              </div>
+              <button type="button" onclick="copyContact('shw532294@yahoo.com.tw', '電子信箱')" class="no-print px-2.5 py-1.5 rounded-lg bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-xs font-medium transition-colors shrink-0 cursor-pointer">
+                複製
+              </button>
+            </div>
+
+            <!-- 居住地點與希望地點 -->
+            <div class="pt-1 border-t border-slate-200/70 space-y-1.5 text-xs text-slate-600">
+              <div><strong class="text-slate-800">現居地點：</strong>桃園市八德區（希望地點：桃園市）</div>
+              <div><strong class="text-slate-800">駕照交通：</strong>小型車駕照、重型機車駕照（自備機車）</div>
+              <div><strong class="text-slate-800">基本資料：</strong>女・33 歲｜期望待遇：依公司規定</div>
+            </div>
+          </div>
+
+          <!-- 列印 / 存為 PDF 按鈕 -->
+          <button type="button" onclick="window.print()" class="no-print w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            下載履歷 / 列印網頁版履歷
+          </button>
+
+          <!-- 行動名片 QR Code 區塊 -->
+          <div class="pt-3 border-t border-slate-200/80 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+                </svg>
+                行動名片 QR Code
+              </span>
+              <button type="button" onclick="openQrModal()" class="no-print text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer">
+                放大 / 自訂網址
+              </button>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 p-3 flex items-center gap-3.5">
+              <div id="hero-qrcode" onclick="openQrModal()" title="點擊放大 QR Code" class="w-[84px] h-[84px] p-1.5 bg-white rounded-lg border border-slate-100 flex items-center justify-center shrink-0 cursor-pointer hover:border-indigo-300 transition-colors"></div>
+              <div class="min-w-0 flex-1 space-y-1.5">
+                <div class="text-xs font-bold text-slate-900">手機掃碼直達個人入口</div>
+                <p id="hero-qr-url-label" class="text-[11px] text-slate-500 truncate">https://wafawang.github.io</p>
+                <div class="no-print flex flex-wrap gap-1.5 pt-0.5">
+                  <button type="button" onclick="downloadQrCode()" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-semibold transition-colors cursor-pointer">
+                    下載圖檔
+                  </button>
+                  <button type="button" onclick="copyPortalUrl()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold transition-colors cursor-pointer">
+                    複製網址
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. 關於我與個人自傳亮點 (About & Autobiography Highlights) -->
+    <section id="about" class="bg-white rounded-3xl border border-slate-200/80 shadow-sm print-shadow-none p-6 sm:p-8 lg:p-10 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">About & Profile</span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-0.5">關於我與自傳亮點</h2>
+        </div>
+        <span class="text-xs text-slate-500">親切務實・跨領域協作・持續進修</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm text-slate-700 leading-relaxed">
+        <div class="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-2">
+          <h3 class="font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+            資訊管理背景與職場態度
+          </h3>
+          <p>
+            現居桃園市八德區，個性親切真誠、樂於助人，與同事相處融洽，主管交代事項皆全力以赴完成。自高職資訊應用學程銜接至中華科技大學資訊管理系畢業，並取得「乙級電腦軟體應用技術士」，具備良好的系統操作與文書整理基礎。
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-2">
+          <h3 class="font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            零售服務歷練：溝通與抗壓力
+          </h3>
+          <p>
+            曾任職寶雅生活館與阿原股份有限公司，累積近 6 年門市與銷售經驗。涵蓋賣場陳列、進銷存盤點、業績報表追蹤、顧客諮詢與客訴處理，在第一線實戰中培養出團隊合作默契、高抗壓力與清晰溝通技巧。
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-2">
+          <h3 class="font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+            倉儲物控深耕：帳務與現場優化
+          </h3>
+          <p>
+            近年於光妍科技、展訊精密工業與藝珂人事顧問擔任倉管人員，熟練操作 ERP 與 SAP 系統處理進出貨、扣帳與料況追蹤，並考取堆高機操作技術士。在展訊精密期間透過儲位空間規劃與盤點稽核，提升現場作業順暢度與帳實準確率。
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-indigo-50/50 border border-indigo-200/70 space-y-2">
+          <h3 class="font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            進修 AI 協作與未來職涯展望
+          </h3>
+          <p>
+            目前積極進修<strong>「AI 協作資料工程師」</strong>課程，將資管底蘊與 AI 工具結合，強化數據整理、報表彙整與流程效率。未來期望往倉儲物控、業務助理、國內業務或基層管理職發展，與團隊共同成長。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 核心職能與互動分類篩選 (Core Skills with Interactive Filter) -->
+    <section id="skills" class="bg-white rounded-3xl border border-slate-200/80 shadow-sm print-shadow-none p-6 sm:p-8 lg:p-10 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Core Competencies</span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-0.5">核心職能與專業技能</h2>
+        </div>
+
+        <!-- 互動篩選頁籤 -->
+        <div id="skill-filter-tabs" class="no-print flex flex-wrap gap-2" role="tablist" aria-label="篩選職能類別">
+          <button type="button" data-filter="all" class="skill-tab active px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-700 text-white shadow-sm transition-all cursor-pointer">
+            全部職能
+          </button>
+          <button type="button" data-filter="warehouse" class="skill-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-all cursor-pointer">
+            倉儲物控
+          </button>
+          <button type="button" data-filter="sales" class="skill-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-all cursor-pointer">
+            銷售業務與客服
+          </button>
+          <button type="button" data-filter="ai-digital" class="skill-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-all cursor-pointer">
+            AI 協作與數位工具
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- 卡片 1：倉儲物控 -->
+        <div data-category="warehouse" class="skill-card flex flex-col justify-between p-5 rounded-2xl border border-slate-200/80 hover:border-indigo-300 transition-colors bg-slate-50/40">
+          <div class="space-y-2.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 text-indigo-700">倉儲物控</span>
+            <h3 class="font-bold text-slate-900 text-base">SAP / ERP 系統與帳務稽核</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              熟練操作 SAP 與 ERP 系統進行進出貨登錄、扣帳、庫存查詢與料況追蹤，定期盤點並追蹤帳實差異。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-4 mt-3 border-t border-slate-200/60">
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] text-slate-600">SAP 系統</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] text-slate-600">ERP 扣帳</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] text-slate-600">庫存盤點</span>
+          </div>
+        </div>
+
+        <!-- 卡片 2：倉儲物控 -->
+        <div data-category="warehouse" class="skill-card flex flex-col justify-between p-5 rounded-2xl border border-slate-200/80 hover:border-indigo-300 transition-colors bg-slate-50/40">
+          <div class="space-y-2.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 text-indigo-700">倉儲物控</span>
+            <h3 class="font-bold text-slate-900 text-base">儲位規劃、排程跟催與作業</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              負責進貨驗收、貨物標示與儲位空間規劃，協調廠商進料與生產排程跟催，並具備堆高機操作實務。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-4 mt-3 border-t border-slate-200/60">
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] text-slate-600">儲位空間規劃</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] text-slate-600">料況與排程跟催</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] text-slate-600">理貨揀貨</span>
+          </div>
+        </div>
+
+        <!-- 卡片 3：銷售業務與客服 -->
+        <div data-category="sales" class="skill-card flex flex-col justify-between p-5 rounded-2xl border border-slate-200/80 hover:border-emerald-300 transition-colors bg-slate-50/40">
+          <div class="space-y-2.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700">銷售業務與客服</span>
+            <h3 class="font-bold text-slate-900 text-base">顧客溝通、客訴處理與銷售</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              具備近 6 年零售與服務經驗，擅長商品解說、需求挖掘、客戶資料維護及客訴案件協調與排除。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-4 mt-3 border-t border-slate-200/60">
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] text-slate-600">客訴案件處理</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] text-slate-600">產品介紹銷售</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] text-slate-600">客戶關係維護</span>
+          </div>
+        </div>
+
+        <!-- 卡片 4：銷售業務與客服 -->
+        <div data-category="sales" class="skill-card flex flex-col justify-between p-5 rounded-2xl border border-slate-200/80 hover:border-emerald-300 transition-colors bg-slate-50/40">
+          <div class="space-y-2.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700">銷售業務與客服</span>
+            <h3 class="font-bold text-slate-900 text-base">POS 營運、陳列與進銷存報表</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              熟悉 POS 系統結帳與門市陳列動線規劃，能定期彙整進銷存統計分析與業績管理報表。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-4 mt-3 border-t border-slate-200/60">
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] text-slate-600">POS 結帳</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] text-slate-600">進銷存統計</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] text-slate-600">業績報表撰寫</span>
+          </div>
+        </div>
+
+        <!-- 卡片 5：AI 協作與數位工具 -->
+        <div data-category="ai-digital" class="skill-card flex flex-col justify-between p-5 rounded-2xl border border-indigo-200/90 hover:border-indigo-400 transition-colors bg-indigo-50/30">
+          <div class="space-y-2.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-100 text-indigo-800">AI 協作與數位工具</span>
+            <h3 class="font-bold text-slate-900 text-base">AI 協作資料工程師進修中</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              持續進修 AI 協作資料工程師課程，運用 AI 工具輔助資料整理、跨表比對與文件草擬，提升日常工作效率。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-4 mt-3 border-t border-indigo-200/60">
+            <span class="px-2 py-0.5 rounded bg-white border border-indigo-100 text-[11px] text-indigo-700">AI 協作進修</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-indigo-100 text-[11px] text-indigo-700">資料整理優化</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-indigo-100 text-[11px] text-indigo-700">資訊管理背景</span>
+          </div>
+        </div>
+
+        <!-- 卡片 6：AI 協作與數位工具 -->
+        <div data-category="ai-digital" class="skill-card flex flex-col justify-between p-5 rounded-2xl border border-slate-200/80 hover:border-indigo-300 transition-colors bg-slate-50/40">
+          <div class="space-y-2.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-slate-200/80 text-slate-800">數位與語言能力</span>
+            <h3 class="font-bold text-slate-900 text-base">辦公室軟體與多語溝通</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              具備乙級電腦軟體應用技術士與 TQC-OA 中文輸入認證；中文與台語中等流利，英文略懂。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-4 mt-3 border-t border-slate-200/60">
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] text-slate-600">Office 文書</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] text-slate-600">中文・台語中等</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] text-slate-600">英文略懂</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.5 精選實戰與作品集 (Portfolio & Projects - 資料驅動架構) -->
+    <section id="portfolio" class="bg-white rounded-3xl border border-slate-200/80 shadow-sm print-shadow-none p-6 sm:p-8 lg:p-10 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Portfolio &amp; Case Studies</span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-0.5">實戰作品與專案展示</h2>
+          <p class="text-xs text-slate-500 mt-1">結合倉儲進銷存實務與 AI 協作資料工程進修成果（持續更新中）</p>
+        </div>
+
+        <!-- 作品分類篩選頁籤 -->
+        <div id="portfolio-filter-tabs" class="no-print flex flex-wrap gap-2" role="tablist" aria-label="篩選作品類別">
+          <button type="button" data-pfilter="all" class="portfolio-tab active px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-700 text-white shadow-sm transition-all cursor-pointer">
+            全部作品
+          </button>
+          <button type="button" data-pfilter="ai-data" class="portfolio-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-all cursor-pointer">
+            AI 協作與資料分析
+          </button>
+          <button type="button" data-pfilter="ops-process" class="portfolio-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-all cursor-pointer">
+            倉儲物控與流程優化
+          </button>
+        </div>
+      </div>
+
+      <!-- 作品集卡片自動渲染容器 -->
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 5. 工作經歷時間軸 (Work Experience Timeline) -->
+    <section id="experience" class="bg-white rounded-3xl border border-slate-200/80 shadow-sm print-shadow-none p-6 sm:p-8 lg:p-10 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Work Experience</span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-0.5">工作經歷（累積 9～10 年年資）</h2>
+        </div>
+        <span class="text-xs text-slate-500">倉儲物料管理 × 門市銷售營運</span>
+      </div>
+
+      <div class="relative pl-6 sm:pl-8 border-l-2 border-indigo-100 space-y-8">
+        <!-- 經歷 1 -->
+        <article class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-indigo-700 ring-4 ring-indigo-50"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">倉管人員・倉管/物料管理人員</h3>
+              <p class="text-sm font-semibold text-indigo-700">藝珂人事顧問股份有限公司（人力仲介代徵 500人以上）｜ 台北市信義區</p>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 w-fit">2024/07 ～ 2026/10（2年4個月）</span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-700 list-disc pl-5">
+            <li>執行倉庫 <strong>SAP 系統</strong>操作，確實登錄與核對進出貨帳務資料，維持系統與現場庫存一致。</li>
+            <li>負責進出貨物、上下貨整理、包裝與拆包作業，確認品項與數量無誤。</li>
+            <li>落實倉庫貨物標示、儲位分類置放與盤點作業規劃執行，提升理貨、揀貨與補貨流暢度。</li>
+          </ul>
+        </article>
+
+        <!-- 經歷 2 -->
+        <article class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-indigo-50"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">倉庫人員・倉管/物料管理人員</h3>
+              <p class="text-sm font-semibold text-indigo-700">展訊精密工業股份有限公司（其他電子零組件相關業 100～500人）｜ 桃園市八德區</p>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 w-fit">2022/10 ～ 2024/04（1年7個月）</span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-700 list-disc pl-5">
+            <li>操作 <strong>ERP 系統</strong>執行扣帳、進貨入庫、庫存查詢及料況追蹤，支援產線物料需求。</li>
+            <li>負責生產排程進度跟催，並與供應商溝通進料流程與異常排除。</li>
+            <li>重新規劃庫存空間配置，讓後續倉儲作業更順暢；執行盤點並追蹤 ERP 帳實差異調整。</li>
+          </ul>
+        </article>
+
+        <!-- 經歷 3 -->
+        <article class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-indigo-400 ring-4 ring-indigo-50"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">倉庫人員・倉管/物料管理人員</h3>
+              <p class="text-sm font-semibold text-indigo-700">光妍科技股份有限公司（其他零售業）</p>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 w-fit">2021/06 ～ 2022/10（1年5個月）</span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-700 list-disc pl-5">
+            <li>負責商品進貨入庫作業、倉庫貨物標示、分類置放與定期盤點。</li>
+            <li>執行日常理貨、揀貨與補貨作業，維持出貨與庫存管理準確度。</li>
+          </ul>
+        </article>
+
+        <!-- 經歷 4 -->
+        <article class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-emerald-600 ring-4 ring-emerald-50"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">銷售人員・門市/店員/專櫃人員</h3>
+              <p class="text-sm font-semibold text-emerald-700">阿原股份有限公司（藥品/化妝品及清潔用品批發業 100～500人）｜ 新北市板橋區（管理4人以下）</p>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 w-fit">2017/05 ～ 2021/03（3年11個月）</span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-700 list-disc pl-5">
+            <li>負責 POS 系統結帳、ERP 進貨退貨與帳務處理，以及門市商品庫存管理。</li>
+            <li>定期追蹤業績報告、撰寫業績與管理報表，並進行產品進銷存統計分析。</li>
+            <li>提供商品資訊介紹、顧客溝通服務與客戶資料更新維護，妥善處理客訴案件。</li>
+          </ul>
+        </article>
+
+        <!-- 經歷 5 -->
+        <article class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-emerald-50"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">門市人員・門市/店員/專櫃人員</h3>
+              <p class="text-sm font-semibold text-emerald-700">寶雅生活館（其他零售業 500人以上）｜ 新北市土城區（管理4人以下）</p>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 w-fit">2015/10 ～ 2017/02（1年5個月）</span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-700 list-disc pl-5">
+            <li>負責門市商品陳列、賣場動線規劃與補貨進貨作業。</li>
+            <li>執行 POS 收銀結帳、櫃檯門市接待、產品介紹解說與客戶應對。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. 學歷、進修與資格認證 (Education, Training & Certifications) -->
+    <section id="education" class="bg-white rounded-3xl border border-slate-200/80 shadow-sm print-shadow-none p-6 sm:p-8 lg:p-10 space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Education & Certifications</span>
+        <h2 class="text-2xl font-bold text-slate-900 mt-0.5">學歷、進修與資格認證</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 左欄：進修與學歷 -->
+        <div class="space-y-4">
+          <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider">進修與學歷背景</h3>
+
+          <div class="p-4 rounded-2xl border border-indigo-200 bg-indigo-50/40 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-indigo-700 text-white flex items-center justify-center font-bold text-xs shrink-0">
+              AI
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-indigo-700">目前進修中</div>
+              <div class="font-bold text-slate-900 text-base">AI 協作資料工程師實務培訓</div>
+              <p class="text-xs text-slate-600 mt-0.5">強化 AI 工具協作、資料整理與智慧化作業流程應用</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl border border-slate-200/80 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-xs shrink-0">
+              大學
+            </div>
+            <div>
+              <div class="text-xs font-medium text-slate-500">2011/09 ～ 2015/06</div>
+              <div class="font-bold text-slate-900 text-base">中華科技大學・資訊管理系</div>
+              <p class="text-xs text-slate-600 mt-0.5">四技畢業</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl border border-slate-200/80 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-xs shrink-0">
+              高職
+            </div>
+            <div>
+              <div class="text-xs font-medium text-slate-500">2008/09 ～ 2011/06</div>
+              <div class="font-bold text-slate-900 text-base">國立成功商業水產職業學校・資訊應用學程</div>
+              <p class="text-xs text-slate-600 mt-0.5">高職畢業</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右欄：專業與資訊證照 -->
+        <div class="space-y-4">
+          <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider">專業與資訊證照</h3>
+
+          <div class="p-4 rounded-2xl border border-slate-200/80 hover:border-indigo-300 transition-colors flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0">
+              堆高機
+            </div>
+            <div>
+              <div class="font-bold text-slate-900 text-sm">堆高機操作技術士</div>
+              <p class="text-xs text-slate-500 mt-0.5">勞動部勞動力發展署技能檢定中心（重機械操作/修護證照）</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl border border-slate-200/80 hover:border-indigo-300 transition-colors flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0">
+              乙級
+            </div>
+            <div>
+              <div class="font-bold text-slate-900 text-sm">乙級電腦軟體應用技術士</div>
+              <p class="text-xs text-slate-500 mt-0.5">勞動部勞動力發展署技能檢定中心</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl border border-slate-200/80 hover:border-indigo-300 transition-colors flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0">
+              TQC
+            </div>
+            <div>
+              <div class="font-bold text-slate-900 text-sm">TQC-OA-中文輸入</div>
+              <p class="text-xs text-slate-500 mt-0.5">財團法人中華民國電腦技能基金會（TQC/EEC）</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. Footer (頁尾) -->
+  <footer class="bg-white border-t border-slate-200/80 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-semibold text-slate-800">© 2026 王英芷 Wafa Wang.</span>
+        <span>All rights reserved.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" onclick="openQrModal()" class="no-print inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold transition-colors cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+          </svg>
+          掃碼分享個人入口
+        </button>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          GitHub Pages Ready
+        </span>
+        <a href="#top" class="no-print text-indigo-600 hover:text-indigo-800 font-semibold transition-colors">回到頂部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 右下角懸浮 QR Code 快捷按鈕 -->
+  <button type="button" onclick="openQrModal()" aria-label="開啟行動掃碼名片" class="no-print fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-indigo-900/20 transition-all hover:scale-105 cursor-pointer">
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+    </svg>
+    <span>行動掃碼名片</span>
+  </button>
+
+  <!-- 行動名片 QR Code 放大與自訂網址彈出視窗 -->
+  <div id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-5 relative">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700">
+            行動數位名片
+          </span>
+          <h3 id="qr-modal-title" class="text-lg font-bold text-slate-900 mt-1">王英芷 Wafa Wang｜個人履歷入口</h3>
+          <p class="text-xs text-slate-500 mt-0.5">面試現場或紙本履歷掃描此 QR Code 即可開啟網頁</p>
+        </div>
+        <button type="button" onclick="closeQrModal()" aria-label="關閉視窗" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 放大版 QR Code 展示區 -->
+      <div class="bg-slate-50 rounded-2xl border border-slate-200/80 p-5 flex flex-col items-center justify-center space-y-3">
+        <div id="modal-qrcode" class="p-3 bg-white rounded-2xl shadow-sm border border-slate-200/70 flex items-center justify-center"></div>
+        <div class="text-center">
+          <div class="text-xs font-bold text-slate-800">請使用手機相機掃描條碼</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">支援 iOS / Android 相機與 LINE 掃碼器</div>
+        </div>
+      </div>
+
+      <!-- 自訂 GitHub Pages 網址輸入欄位 -->
+      <div class="space-y-1.5">
+        <label for="qr-url-input" class="block text-xs font-semibold text-slate-700">
+          個人網站網址（上傳 GitHub Pages 後會自動偵測，亦可手動修改）：
+        </label>
+        <div class="flex gap-2">
+          <input id="qr-url-input" type="url" placeholder="https://你的帳號.github.io/resume/" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100" />
+          <button type="button" onclick="applyCustomQrUrl()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors shrink-0 cursor-pointer">
+            更新條碼
+          </button>
+        </div>
+      </div>
+
+      <!-- 操作按鈕列 -->
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <button type="button" onclick="downloadQrCode()" class="py-2.5 px-4 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-1.5 shadow-sm cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          下載 QR Code 圖檔
+        </button>
+        <button type="button" onclick="copyPortalUrl()" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          複製網站連結
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 作品集詳情預覽彈出視窗 (Project Detail Modal) -->
+  <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 max-w-lg w-full p-6 sm:p-7 shadow-2xl space-y-5 relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="project-modal-category" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700"></span>
+            <span id="project-modal-status" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700"></span>
+          </div>
+          <h3 id="project-modal-title" class="text-xl font-bold text-slate-900 mt-2"></h3>
+        </div>
+        <button type="button" onclick="closeProjectModal()" aria-label="關閉作品詳情" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="project-modal-banner" class="w-full h-36 rounded-2xl border border-slate-200/80 flex flex-col items-center justify-center p-4 text-center"></div>
+
+      <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+        <div>
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">專案背景與解決問題</div>
+          <p id="project-modal-problem"></p>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">執行方式與成果亮點</div>
+          <p id="project-modal-result"></p>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">使用工具與技術標籤</div>
+          <div id="project-modal-tags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <div id="project-modal-actions" class="pt-2 border-t border-slate-100 flex flex-wrap gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- 複製/操作提示 Toast -->
+  <div id="toast" role="status" aria-live="polite" class="no-print hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2">
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message">已複製到剪貼簿</span>
+  </div>
+
+  <script>
+    // 1. 手機版選單開關
+    var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    var mobileMenu = document.getElementById('mobile-menu');
+    var menuIconOpen = document.getElementById('menu-icon-open');
+    var menuIconClose = document.getElementById('menu-icon-close');
+
+    function toggleMobileMenu() {
+      if (!mobileMenu) return;
+      var isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        if (menuIconOpen) menuIconOpen.classList.add('hidden');
+        if (menuIconClose) menuIconClose.classList.remove('hidden');
+      } else {
+        mobileMenu.classList.add('hidden');
+        if (menuIconOpen) menuIconOpen.classList.remove('hidden');
+        if (menuIconClose) menuIconClose.classList.add('hidden');
+      }
+    }
+
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    }
+
+    document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+          toggleMobileMenu();
+        }
+      });
+    });
+
+    // 2. Toast 提示訊息
+    var toastTimer = null;
+    function showToast(msg) {
+      var toast = document.getElementById('toast');
+      var toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    // 3. 一鍵複製聯絡資訊或連結
+    function copyContact(value, label) {
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(value).then(function () {
+            showToast('已複製「' + label + '」');
+          }).catch(function () {
+            fallbackCopy(value, label);
+          });
+        } else {
+          fallbackCopy(value, label);
+        }
+      } catch (e) {
+        fallbackCopy(value, label);
+      }
+    }
+
+    function fallbackCopy(value, label) {
+      try {
+        var tempInput = document.createElement('input');
+        tempInput.value = value;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('已複製「' + label + '」');
+      } catch (e) {
+        showToast('複製失敗，請手動選取複製');
+      }
+    }
+
+    // 4. 核心職能分類篩選
+    var filterTabs = document.querySelectorAll('.skill-tab');
+    var skillCards = document.querySelectorAll('.skill-card');
+
+    filterTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var selected = tab.getAttribute('data-filter');
+
+        filterTabs.forEach(function (t) {
+          t.classList.remove('active', 'bg-indigo-700', 'text-white', 'shadow-sm');
+          t.classList.add('bg-slate-100', 'text-slate-700');
+        });
+        tab.classList.add('active', 'bg-indigo-700', 'text-white', 'shadow-sm');
+        tab.classList.remove('bg-slate-100', 'text-slate-700');
+
+        skillCards.forEach(function (card) {
+          var category = card.getAttribute('data-category');
+          if (selected === 'all' || selected === category) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 5. 行動名片 QR Code 生成、自訂網址與下載 PNG 圖檔
+    var currentPortalUrl = 'https://wafawang.github.io';
+
+    function isSafeExternalUrl(rawHref) {
+      if (!rawHref || typeof rawHref !== 'string') return false;
+      try {
+        var parsed = new URL(rawHref);
+        var proto = parsed && parsed.protocol ? String(parsed.protocol) : '';
+        if (proto !== 'http:' && proto !== 'https:') return false;
+        var host = parsed && parsed.hostname ? String(parsed.hostname).toLowerCase() : '';
+        if (!host || host === 'localhost' || host.indexOf('googleusercontent') !== -1) return false;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function detectInitialPortalUrl() {
+      try {
+        if (window && window.location && typeof window.location.href === 'string') {
+          var href = String(window.location.href);
+          if (isSafeExternalUrl(href)) {
+            currentPortalUrl = href.split('#')[0];
+          }
+        }
+      } catch (e) {
+        // 保留預設網址
+      }
+      var inputEl = document.getElementById('qr-url-input');
+      var labelEl = document.getElementById('hero-qr-url-label');
+      if (inputEl) inputEl.value = currentPortalUrl;
+      if (labelEl) labelEl.textContent = currentPortalUrl;
+    }
+
+    function renderAllQrCodes(url) {
+      if (typeof window === 'undefined' || typeof window.QRCode === 'undefined') return;
+
+      var heroContainer = document.getElementById('hero-qrcode');
+      var modalContainer = document.getElementById('modal-qrcode');
+      var qrLib = window.QRCode;
+      var cLevel = qrLib && qrLib.CorrectLevel ? qrLib.CorrectLevel : null;
+      var mLevel = cLevel && typeof cLevel.M !== 'undefined' ? cLevel.M : 1;
+      var hLevel = cLevel && typeof cLevel.H !== 'undefined' ? cLevel.H : 2;
+
+      try {
+        if (heroContainer) {
+          heroContainer.innerHTML = '';
+          new qrLib(heroContainer, {
+            text: url,
+            width: 72,
+            height: 72,
+            colorDark: '#0f172a',
+            colorLight: '#ffffff',
+            correctLevel: mLevel
+          });
+        }
+
+        if (modalContainer) {
+          modalContainer.innerHTML = '';
+          new qrLib(modalContainer, {
+            text: url,
+            width: 196,
+            height: 196,
+            colorDark: '#0f172a',
+            colorLight: '#ffffff',
+            correctLevel: hLevel
+          });
+        }
+      } catch (e) {
+        // 忽略單次渲染例外
+      }
+    }
+
+    function applyCustomQrUrl() {
+      var inputEl = document.getElementById('qr-url-input');
+      var labelEl = document.getElementById('hero-qr-url-label');
+      if (!inputEl) return;
+
+      var newUrl = String(inputEl.value || '').replace(/^\s+|\s+$/g, '');
+      if (!newUrl) {
+        showToast('請輸入有效的網站網址');
+        return;
+      }
+      if (!/^https?:\/\//i.test(newUrl)) {
+        newUrl = 'https://' + newUrl;
+        inputEl.value = newUrl;
+      }
+
+      currentPortalUrl = newUrl;
+      if (labelEl) labelEl.textContent = currentPortalUrl;
+      renderAllQrCodes(currentPortalUrl);
+      showToast('已更新行動名片 QR Code 網址');
+    }
+
+    function downloadQrCode() {
+      var modalContainer = document.getElementById('modal-qrcode');
+      if (!modalContainer) return;
+
+      var canvas = modalContainer.querySelector('canvas');
+      var img = modalContainer.querySelector('img');
+      var dataUrl = '';
+
+      if (canvas && typeof canvas.toDataURL === 'function') {
+        try {
+          dataUrl = canvas.toDataURL('image/png');
+        } catch (e) {
+          dataUrl = '';
+        }
+      } else if (img && img.src) {
+        dataUrl = String(img.src);
+      }
+
+      if (!dataUrl) {
+        showToast('QR Code 尚在產生中，請稍候再試');
+        return;
+      }
+
+      try {
+        var exportCanvas = document.createElement('canvas');
+        var padding = 24;
+        var size = 196 + padding * 2;
+        exportCanvas.width = size;
+        exportCanvas.height = size;
+        var ctx = exportCanvas.getContext('2d');
+        if (!ctx) {
+          showToast('無法建立下載畫布');
+          return;
+        }
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, size, size);
+
+        var tempImg = new Image();
+        tempImg.onload = function () {
+          ctx.drawImage(tempImg, padding, padding, 196, 196);
+          var link = document.createElement('a');
+          link.download = '王英芷_WafaWang_個人履歷入口QR.png';
+          link.href = exportCanvas.toDataURL('image/png');
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          showToast('已下載高解析 QR Code PNG 圖檔');
+        };
+        tempImg.onerror = function () {
+          showToast('QR Code 圖檔載入失敗，請再試一次');
+        };
+        tempImg.src = dataUrl;
+      } catch (e) {
+        showToast('下載 QR Code 時發生錯誤');
+      }
+    }
+
+    function copyPortalUrl() {
+      copyContact(currentPortalUrl, '個人網站網址');
+    }
+
+    function openQrModal() {
+      var modal = document.getElementById('qr-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        if (modal.querySelectorAll('canvas, img').length === 0) {
+          renderAllQrCodes(currentPortalUrl);
+        }
+      }
+    }
+
+    function closeQrModal() {
+      var modal = document.getElementById('qr-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+      }
+    }
+
+    var qrModalEl = document.getElementById('qr-modal');
+    if (qrModalEl) {
+      qrModalEl.addEventListener('click', function (e) {
+        if (e && e.target === qrModalEl) closeQrModal();
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e && e.key === 'Escape') {
+        closeQrModal();
+        closeProjectModal();
+      }
+    });
+
+    // 6. 作品集資料設定區（未來只要在此陣列新增或修改物件，網頁就會自動更新卡片！）
+    var portfolioProjects = [
+      {
+        id: 'proj-ai-inventory',
+        category: 'ai-data',
+        categoryLabel: 'AI 協作與資料分析',
+        status: 'AI 課程實作專案',
+        title: 'AI 協作進銷存異常與安全庫存預警報表',
+        summary: '結合過往 ERP／SAP 料況追蹤經驗與 AI 工具，快速清理進銷存明細並自動標記低庫存與呆滯料件。',
+        problem: '傳統倉庫與門市在核對多張進退貨明細與盤點表時，人工交叉比對耗時且容易遺漏低於安全庫存的品項。',
+        result: '運用 AI 協作整理資料格式與設計自動化檢核邏輯，將原本繁瑣的進銷存對帳與缺料預警整理為一目了然的摘要報表。',
+        tags: ['AI 協作資料工程', '進銷存分析', 'ERP / SAP 邏輯', '資料清理'],
+        bannerStyle: 'from-indigo-600 to-blue-500',
+        bannerIcon: 'AI × DATA',
+        demoUrl: '', // 未來填入 GitHub / Colab / Notion 網址，例如 'https://github.com/你的帳號/專案名稱'
+        repoUrl: ''
+      },
+      {
+        id: 'proj-warehouse-layout',
+        category: 'ops-process',
+        categoryLabel: '倉儲物控與流程優化',
+        status: '實務優化案例',
+        title: '電子零組件倉儲儲位重整與盤點準確率優化',
+        summary: '針對電子零組件物料特性重新規劃儲位動線與標示規範，縮短揀貨時間並提升 ERP 帳實一致性。',
+        problem: '面對多樣化電子零組件與產線急單領料需求，若儲位標示不清或動線重疊，易造成尋料延誤與盤點誤差。',
+        result: '依週轉率與物料屬性重新劃分儲區並建立清楚標示，落實進料驗收與定期循環盤點，有效降低帳實差異並提升產線供料效率。',
+        tags: ['儲位空間規劃', 'ERP 帳實稽核', '料況跟催', '5S 現場管理'],
+        bannerStyle: 'from-emerald-600 to-teal-500',
+        bannerIcon: 'WMS × ERP',
+        demoUrl: '',
+        repoUrl: ''
+      },
+      {
+        id: 'proj-ai-coming-soon',
+        category: 'ai-data',
+        categoryLabel: 'AI 協作與資料分析',
+        status: '進修開發中',
+        title: 'AI 協作資料工程師專題作品（即將上架）',
+        summary: '目前正在「AI 協作資料工程師」課程中實作資料管線與自動化報表專題，完成後將在此附上成果連結。',
+        problem: '探索如何將企業日常行政、客服紀錄與營運數據透過 AI 工具進行結構化整理與視覺化呈現。',
+        result: '持續累積實作筆記與程式碼作品，歡迎面試時進一步交流學習成果與應用構想。',
+        tags: ['AI 協作資料工程師', '專題開發中', '自動化報表'],
+        bannerStyle: 'from-slate-700 to-indigo-700',
+        bannerIcon: 'COMING SOON',
+        demoUrl: '',
+        repoUrl: ''
+      }
+    ];
+
+    var currentPortfolioFilter = 'all';
+
+    function renderPortfolioCards(filterKey) {
+      var grid = document.getElementById('portfolio-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      var filtered = portfolioProjects.filter(function (item) {
+        return filterKey === 'all' || item.category === filterKey;
+      });
+
+      filtered.forEach(function (item) {
+        var card = document.createElement('article');
+        card.className = 'group flex flex-col justify-between rounded-2xl border border-slate-200/90 hover:border-indigo-300 bg-slate-50/40 hover:bg-white transition-all overflow-hidden shadow-xs hover:shadow-md';
+
+        var tagsHtml = item.tags.map(function (t) {
+          return '<span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] text-slate-600">' + t + '</span>';
+        }).join('');
+
+        var hasLink = Boolean(item.demoUrl || item.repoUrl);
+        var linkBadge = hasLink
+          ? '<span class="text-[11px] font-semibold text-indigo-600 group-hover:translate-x-0.5 transition-transform">查看詳情與連結 →</span>'
+          : '<span class="text-[11px] font-semibold text-slate-500 group-hover:text-indigo-600 transition-colors">查看專案說明 →</span>';
+
+        card.innerHTML =
+          '<div>' +
+            '<div class="h-28 bg-gradient-to-r ' + item.bannerStyle + ' p-4 flex flex-col justify-between text-white relative">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/20 backdrop-blur-xs">' + item.categoryLabel + '</span>' +
+                '<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-black/20">' + item.status + '</span>' +
+              '</div>' +
+              '<div class="text-lg font-bold tracking-wider opacity-95">' + item.bannerIcon + '</div>' +
+            '</div>' +
+            '<div class="p-5 space-y-2.5">' +
+              '<h3 class="font-bold text-slate-900 text-base group-hover:text-indigo-700 transition-colors">' + item.title + '</h3>' +
+              '<p class="text-xs text-slate-600 leading-relaxed">' + item.summary + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="px-5 pb-5 pt-2 space-y-3">' +
+            '<div class="flex flex-wrap gap-1.5">' + tagsHtml + '</div>' +
+            '<div class="pt-3 border-t border-slate-200/70 flex items-center justify-between">' +
+              linkBadge +
+              '<button type="button" onclick="openProjectModal(\'' + item.id + '\')" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-700 text-indigo-700 hover:text-white text-xs font-semibold transition-colors cursor-pointer">檢視內容</button>' +
+            '</div>' +
+          '</div>';
+
+        grid.appendChild(card);
+      });
+    }
+
+    function openProjectModal(projectId) {
+      var item = null;
+      for (var i = 0; i < portfolioProjects.length; i++) {
+        if (portfolioProjects[i].id === projectId) {
+          item = portfolioProjects[i];
+          break;
+        }
+      }
+      if (!item) return;
+
+      var modal = document.getElementById('project-modal');
+      var catEl = document.getElementById('project-modal-category');
+      var statusEl = document.getElementById('project-modal-status');
+      var titleEl = document.getElementById('project-modal-title');
+      var bannerEl = document.getElementById('project-modal-banner');
+      var problemEl = document.getElementById('project-modal-problem');
+      var resultEl = document.getElementById('project-modal-result');
+      var tagsEl = document.getElementById('project-modal-tags');
+      var actionsEl = document.getElementById('project-modal-actions');
+
+      if (catEl) catEl.textContent = item.categoryLabel;
+      if (statusEl) statusEl.textContent = item.status;
+      if (titleEl) titleEl.textContent = item.title;
+      if (bannerEl) {
+        bannerEl.className = 'w-full h-32 rounded-2xl bg-gradient-to-r ' + item.bannerStyle + ' text-white flex flex-col items-center justify-center p-4 text-center shadow-inner';
+        bannerEl.innerHTML = '<div class="text-xl font-bold tracking-widest">' + item.bannerIcon + '</div><div class="text-xs opacity-90 mt-1">' + item.categoryLabel + '</div>';
+      }
+      if (problemEl) problemEl.textContent = item.problem;
+      if (resultEl) resultEl.textContent = item.result;
+      if (tagsEl) {
+        tagsEl.innerHTML = item.tags.map(function (t) {
+          return '<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">' + t + '</span>';
+        }).join('');
+      }
+      if (actionsEl) {
+        var btns = '';
+        if (item.demoUrl) {
+          btns += '<a href="' + item.demoUrl + '" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-semibold text-center transition-colors">開啟線上展示 / 文件 ↗</a>';
+        }
+        if (item.repoUrl) {
+          btns += '<a href="' + item.repoUrl + '" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold text-center transition-colors">查看 GitHub 程式碼 ↗</a>';
+        }
+        if (!item.demoUrl && !item.repoUrl) {
+          btns += '<div class="w-full py-2.5 px-4 rounded-xl bg-slate-100 text-slate-600 text-xs text-center font-medium">此專案正在整理公開連結中，歡迎面試時現場展示說明</div>';
+        }
+        actionsEl.innerHTML = btns;
+      }
+
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeProjectModal() {
+      var modal = document.getElementById('project-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    var projectModalEl = document.getElementById('project-modal');
+    if (projectModalEl) {
+      projectModalEl.addEventListener('click', function (e) {
+        if (e && e.target === projectModalEl) closeProjectModal();
+      });
+    }
+
+    var portfolioTabs = document.querySelectorAll('.portfolio-tab');
+    portfolioTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var selected = tab.getAttribute('data-pfilter') || 'all';
+        currentPortfolioFilter = selected;
+        portfolioTabs.forEach(function (t) {
+          t.classList.remove('active', 'bg-indigo-700', 'text-white', 'shadow-sm');
+          t.classList.add('bg-slate-100', 'text-slate-700');
+        });
+        tab.classList.add('active', 'bg-indigo-700', 'text-white', 'shadow-sm');
+        tab.classList.remove('bg-slate-100', 'text-slate-700');
+        renderPortfolioCards(currentPortfolioFilter);
+      });
+    });
+
+    function initQrPortal() {
+      detectInitialPortalUrl();
+      renderAllQrCodes(currentPortalUrl);
+      renderPortfolioCards(currentPortfolioFilter);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initQrPortal);
+    } else {
+      initQrPortal();
+    }
+  </script>
+</body>
+</html>
